@@ -19,17 +19,23 @@ const removeButtonStyles = {
     fontSize: '12px'
 }
 
-function ListItem({item, index, onRemove}) {
+function ListItem({ item, index, onRemove }) {
     return (
-        <li style = {listItemStyles}>
-            <span>{item}</span>
+        <li style={listItemStyles}>
+            <div>
+                {item.firstField}
+                <p></p>{item.formattedPhone}
+            </div>
             <button
-                onClick = {() => onRemove(index)}
-                style = {removeButtonStyles}>
+                onClick={() => onRemove(index)}
+                style={removeButtonStyles}
+                title="Удалить этот контакт"
+            >
                 Удалить
             </button>
         </li>
-    )
+    );
 }
+
 
 export default ListItem;

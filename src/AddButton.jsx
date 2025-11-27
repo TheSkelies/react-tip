@@ -13,16 +13,19 @@ const buttonStyle = () => (
 )
 
 
-function AddButton({onAddItem}) {
+
+function AddButton({ areBothFieldsFilled, onAddItem }) {
 
     return (
         <button
-        onClick={onAddItem}
-        style={buttonStyle()}>
-            Добавить
+            onClick={onAddItem}
+            disabled={!areBothFieldsFilled}
+            style={buttonStyle(areBothFieldsFilled)}
+            title={areBothFieldsFilled ? "Добавить в список" : "Заполните оба поля"}
+        >
+            {areBothFieldsFilled ? "Добавить в список" : "Заполните оба поля"}
         </button>
-    )
-
+    );
 }
 
 export default AddButton;

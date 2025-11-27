@@ -2,19 +2,47 @@ import React, {useState} from "react";
 import AddButton from "./AddButton.jsx";
 import ItemsList from "./ItemsList.jsx";
 import InputField from "./InputField.jsx";
+import SecondInputField from "./SecondInputField.jsx";
 
 
 function TextInputWithList() {
     const [text, setText] = useState("");
+    const [secText, secSetText] = useState("");
     const [items, setItems] = useState([]);
 
 
+    const getPhoneNumber = () => {
+        return secText.replace(/\D/g, '').replace(/^8/, '7');
+    };
+
+    const areBothFieldsFilled = () => {
+        const phone = getPhoneNumber();
+        return text.trim() !== '' && phone.length === 11;
+    };
+
+
     const addItem = () => {
-        if (text.trim() !== "") {
-            setItems([...items, text]);
-            setText("");
+        if (areBothFieldsFilled()) {
+
+            const phone = getPhoneNumber();
+            const formattedPhone = secText;
+
+
+            // Создаем объект с двумя полями
+            const newItem = {
+                id: Date.now(), // уникальный ID на основе времени
+                firstField: text.trim(),
+                secondField: phone,
+                formattedPhone: formattedPhone
+            };
+
+            setItems([...items, newItem]);
+
+            // Очищаем оба поля после добавления
+            setText('');
+            secSetText('');
         }
-    }
+    };
 
 
     const removeItem = (indexRemove) => {
@@ -30,10 +58,20 @@ function TextInputWithList() {
                 inputText={text}
                 setInputText={setText}
                 onAddItem={addItem}
+                placeholder="Введите имя контакта"
             />
 
+
+            <SecondInputField
+                secondInputText={secText}
+                setSecondInputText={secSetText}
+                onAddItem={addItem}
+                placeholder="Введите номер контакта"
+            />
+
+
             <AddButton
-                inputText={Text}
+                areBothFieldsFilled={areBothFieldsFilled()}
                 onAddItem={addItem}
             />
 

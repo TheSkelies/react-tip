@@ -1,12 +1,25 @@
 import React from 'react';
 
-function InputField({inputText, setInputText}) {
+
+
+
+
+function InputField({inputText, setInputText, onAddItem}) {
+
+    const isEnterPress = (e, onAddItem) => {
+        if (e.key === 'Enter') {
+            onAddItem();
+        }
+    }
+
+
     return (
         <input
             type="text"
             value={inputText}
             onChange={e => setInputText(e.target.value)}
-            placeholder="Введите заметку"
+            onKeyPress={(e) => isEnterPress(e, onAddItem)}
+            placeholder="Введите имя"
             style={{
                 padding: '10px',
                 fontSize: '16px',
@@ -16,6 +29,7 @@ function InputField({inputText, setInputText}) {
                 boxSizing: 'border-box'
             }}
         />
+
     )
 }
 
